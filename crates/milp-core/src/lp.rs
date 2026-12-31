@@ -1,12 +1,14 @@
 use super::*;
+use std::sync::Arc;
 
 #[derive(Clone)]
 pub(crate) struct Lp {
-    pub rows: Vec<Row>,
+    pub rows: Vec<Arc<Row>>,
     pub basic: Vec<usize>,
     pub nonbasic: Vec<usize>,
     // Objective followed by basic rows. Last column holds RHS (negative value for objective).
     pub data: Vec<f64>,
+    pub pivots: usize,
 }
 
 /// Apply one dictionary exchange to contiguous rows. The last column is the RHS.
@@ -39,6 +41,7 @@ impl Lp {
         data.push(-offset);
         Self {
             rows: vec![],
+            pivots: 0,
             basic: vec![],
             nonbasic: (0..c.len()).collect(),
             data,
@@ -56,17 +59,22 @@ impl Lp {
                 r[j] = row.a[k];
             }
         }
-        for (&k, s) in self.basic.iter().zip(old[w..].chunks_exact(w)) {
-            if k < n && row.a[k] != 0. {
-                for (v, &a) in r.iter_mut().zip(s) {
-                    *v -= row.a[k] * a;
+        if self.pivots != 0 {
+            for (&k, s) in self.basic.iter().zip(old[w..].chunks_exact(w)) {
+                if k < n && row.a[k] != 0. {
+                    for (v, &a) in r.iter_mut().zip(s) {
+                        *v -= row.a[k] * a;
+                    }
                 }
             }
         }
         self.basic.push(n + self.rows.len());
-        self.rows.push(row);
+        self.rows.push(Arc::new(row));
     }
     pub fn solve(&mut self) -> Result<Option<Vec<f64>>, Error> {
+        self.solve_with_tol(EPS)
+    }
+    pub fn solve_with_tol(&mut self, tol: f64) -> Result<Option<Vec<f64>>, Error> {
         let n = self.nonbasic.len();
         let w = n + 1;
         for _ in 0..50000 {
@@ -75,7 +83,7 @@ impl Lp {
                 if !r[n].is_finite() {
                     return Err(Error::Numerical);
                 }
-                if r[n] < -EPS && leave.is_none_or(|l: usize| self.basic[i] < self.basic[l]) {
+                if r[n] < -tol && leave.is_none_or(|l: usize| self.basic[i] < self.basic[l]) {
                     leave = Some(i);
                 }
             }
@@ -97,6 +105,9 @@ impl Lp {
                 return Ok(Some(x));
             };
             let r = &self.data[(i + 1) * w..];
+            if r[..n].iter().chain(&self.data[..n]).any(|a| !a.is_finite()) {
+                return Err(Error::Numerical);
+            }
             let mut best = f64::INFINITY;
             let mut enter = None;
             for (j, &coeff) in r[..n].iter().enumerate() {
@@ -142,12 +153,13 @@ impl Lp {
                         };
                         possible -= v * cap.max(0.);
                     }
-                    if !possible.is_finite() || possible >= -EPS {
+                    if !possible.is_finite() || possible >= -tol {
                         return Err(Error::Numerical);
                     }
                 }
                 return Ok(None);
             };
+            self.pivots += 1;
             pivot(&mut self.data, w, i + 1, j);
             std::mem::swap(&mut self.basic[i], &mut self.nonbasic[j]);
         }

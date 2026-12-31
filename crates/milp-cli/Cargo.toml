@@ -13,5 +13,15 @@ name = "milp"
 path = "src/main.rs"
 
 [[bin]]
-name = "pivot-bench"
-path = "../../benchmarks/pivot.rs"
+name = "solve-bench"
+path = "../../benchmarks/solve.rs"
+
+[dependencies.csv]
+version = "1.4"
+
+[dependencies.flate2]
+version = "1"
+
+[dependencies.serde_json]
+version = "1"
+features = ["float_roundtrip"]

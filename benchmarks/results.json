@@ -1,78 +1,4415 @@
 {
-  "host": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
-  "cpu": "Apple M5 Max",
-  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
-  "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
-  "python": "3.14.11",
-  "numpy": "2.6.0",
-  "scipy": "1.18.1",
-  "kernel": "64 pivots on a 1024 x 512 f64 dictionary",
+  "measured_utc": "2026-12-31T06:57:47.978713+00:00",
+  "host": {
+    "os": "macOS-27.3.1-arm64-arm-64bit",
+    "arch": "arm64",
+    "logical_cpus": 18,
+    "cpu": "Apple M5 Max",
+    "ram_bytes": 38654705664
+  },
+  "versions": {
+    "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "python": "3.12.14",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "highs": "1.12.0",
+    "R": null
+  },
+  "flags": {
+    "rust": "-C target-cpu=native",
+    "clang": "-O3 -mcpu=native"
+  },
+  "data": {
+    "path": "data/ff49_daily_2000_2026.csv.gz",
+    "sha256": {
+      "gzip": "b49ece100f727e68ee07029f38b2f64ea13e00c22c0b0a2ea870cb7afeb3b7ca",
+      "csv": "b33bf9a4eca813beae2462d85c132370d05588fb1cd495fec8c0e0e8a5021951"
+    },
+    "rows": 6748,
+    "columns": 50,
+    "first": 20000103,
+    "last": 20261030,
+    "observations": 330652
+  },
   "warmups": 1,
   "runs": 9,
-  "results": {
+  "basket_size": 4,
+  "annual": {
     "rust": {
       "samples_ns": [
-        3899708,
-        3957875,
-        3901709,
-        3953625,
-        3967958,
-        3907834,
-        3932167,
-        3895875,
-        3915416
+        889250,
+        879041,
+        876916,
+        887750,
+        872958,
+        876000,
+        872875,
+        872417,
+        885750
       ],
-      "median_ns": 3915416,
-      "checksum": 6429231138,
+      "passes_per_sample": 512,
+      "median_ms": 0.0017127265625,
+      "checksum": 547867,
+      "max_abs_error": 0,
       "speedup_rust": 1.0
     },
     "clang": {
       "samples_ns": [
-        3934000,
-        3911000,
-        3883000,
-        3925000,
-        3880000,
-        4000000,
-        3890000,
-        3920000,
-        3900000
+        1059000,
+        1087000,
+        1087000,
+        1111000,
+        1071000,
+        1047000,
+        1018000,
+        1022000,
+        1019000
       ],
-      "median_ns": 3911000,
-      "checksum": 6429231138,
-      "speedup_rust": 0.9988721504943536
+      "passes_per_sample": 512,
+      "median_ms": 0.002068359375,
+      "checksum": 547867,
+      "max_abs_error": 0,
+      "speedup_rust": 1.2076413248247266
+    },
+    "scipy_highs": {
+      "samples_ns": [
+        123377750,
+        123435625,
+        123926250,
+        123319917,
+        123885916,
+        124390208,
+        122950792,
+        122752000,
+        123530209
+      ],
+      "passes_per_sample": 1,
+      "median_ms": 123.435625,
+      "checksum": 547867,
+      "max_abs_error": 0,
+      "speedup_rust": 72069.66231657309
+    },
+    "rust_general": {
+      "samples_ns": [
+        155920625,
+        155501916,
+        155272333,
+        155178000,
+        155293292,
+        155221250,
+        155396959,
+        155337125,
+        155338375
+      ],
+      "passes_per_sample": 1,
+      "median_ms": 155.337125,
+      "checksum": 547867,
+      "max_abs_error": 0,
+      "speedup_rust": 90695.81122935377
+    }
+  },
+  "monthly": {
+    "rust": {
+      "samples_ns": [
+        17663208,
+        18028750,
+        18065833,
+        17599625,
+        17384375,
+        17569209,
+        17355125,
+        17350333,
+        17400167
+      ],
+      "passes_per_sample": 8,
+      "median_ms": 2.196151125,
+      "checksum": 275126455,
+      "max_abs_error": 0,
+      "speedup_rust": 1.0
+    },
+    "clang": {
+      "samples_ns": [
+        20923000,
+        20724000,
+        20588000,
+        20808000,
+        20538000,
+        20490000,
+        20598000,
+        20517000,
+        20541000
+      ],
+      "passes_per_sample": 8,
+      "median_ms": 2.5735,
+      "checksum": 275126455,
+      "max_abs_error": 0,
+      "speedup_rust": 1.171822817976609
     },
     "numpy": {
       "samples_ns": [
-        11550708,
-        11491250,
-        11473833,
-        11418000,
-        11562667,
-        11447500,
-        11555292,
-        11468750,
-        11418250
+        495830458,
+        495193791,
+        494989458,
+        503449250,
+        495125375,
+        494893042,
+        495347750,
+        495394375,
+        503272083
       ],
-      "median_ns": 11473833,
-      "checksum": 6429231138,
-      "speedup_rust": 2.930425017418328
-    },
-    "scipy_blas": {
-      "samples_ns": [
-        1634334,
-        1687875,
-        1773709,
-        1650542,
-        1638292,
-        1637042,
-        1609584,
-        1623458,
-        1632417
-      ],
-      "median_ns": 1637042,
-      "checksum": 6429231138,
-      "speedup_rust": 0.41810167808478077
+      "passes_per_sample": 1,
+      "median_ms": 495.34775,
+      "checksum": 275126455,
+      "max_abs_error": 0,
+      "speedup_rust": 225.55267001491075
     }
+  },
+  "oracle": {
+    "cases": 1500,
+    "infeasible": 564,
+    "max_abs_error": 1.2434497875801753e-14,
+    "fallbacks": 3,
+    "max_raw_finite_difference": 1.000000000139778e-06
+  },
+  "workers": 1,
+  "units": {
+    "monthly": "sum of squared daily aggregate losses in bp squared",
+    "annual": "profit in bp, negative of model objective"
+  },
+  "timing": "in-process solve only, median per full book, speedup = engine ms / prepared Rust ms",
+  "solutions": {
+    "monthly": [
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 1925478.0,
+        "period": 200001,
+        "selected": [
+          "MedEq",
+          "Util",
+          "RlEst",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 732024.0,
+        "period": 200002,
+        "selected": [
+          "Agric",
+          "MedEq",
+          "LabEq",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 1070826.0,
+        "period": 200003,
+        "selected": [
+          "Cnstr",
+          "FabPr",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 1744322.0,
+        "period": 200004,
+        "selected": [
+          "Txtls",
+          "Gold",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 545677.0,
+        "period": 200005,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Drugs",
+          "Oil"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 692666.0,
+        "period": 200006,
+        "selected": [
+          "Food",
+          "Rubbr",
+          "Telcm",
+          "Boxes"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 331951.0,
+        "period": 200007,
+        "selected": [
+          "Soda",
+          "Util",
+          "Trans",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 246204.0,
+        "period": 200008,
+        "selected": [
+          "Hshld",
+          "Util",
+          "PerSv",
+          "Boxes"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 439813.0,
+        "period": 200009,
+        "selected": [
+          "Agric",
+          "Food",
+          "Books",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 725657.0,
+        "period": 200010,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Drugs",
+          "Ships"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 341243.0,
+        "period": 200011,
+        "selected": [
+          "Food",
+          "Txtls",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 339348.0,
+        "period": 200012,
+        "selected": [
+          "Agric",
+          "Food",
+          "Util",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 783229.0,
+        "period": 200101,
+        "selected": [
+          "Rubbr",
+          "Txtls",
+          "FabPr",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 306923.0,
+        "period": 200102,
+        "selected": [
+          "Hshld",
+          "Util",
+          "PerSv",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 1677476.0,
+        "period": 200103,
+        "selected": [
+          "Food",
+          "Coal",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 825197.0,
+        "period": 200104,
+        "selected": [
+          "Hshld",
+          "Ships",
+          "Guns",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 260191.0,
+        "period": 200105,
+        "selected": [
+          "Food",
+          "Books",
+          "Insur",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 386712.0,
+        "period": 200106,
+        "selected": [
+          "Hshld",
+          "Hlth",
+          "PerSv",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 389609.0,
+        "period": 200107,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Guns",
+          "Boxes"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 328535.0,
+        "period": 200108,
+        "selected": [
+          "Agric",
+          "Food",
+          "Soda",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 15,
+        "loss_rank": 15,
+        "objective": 1562579.0,
+        "period": 200109,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Ships",
+          "Util"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 694058.0,
+        "period": 200110,
+        "selected": [
+          "Food",
+          "Drugs",
+          "Rubbr",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 134387.0,
+        "period": 200111,
+        "selected": [
+          "MedEq",
+          "BldMt",
+          "Paper",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 164921.0,
+        "period": 200112,
+        "selected": [
+          "Agric",
+          "MedEq",
+          "Rubbr",
+          "BldMt"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 401950.0,
+        "period": 200201,
+        "selected": [
+          "Smoke",
+          "Hlth",
+          "Whlsl",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 304185.0,
+        "period": 200202,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "BldMt",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 168344.0,
+        "period": 200203,
+        "selected": [
+          "Toys",
+          "Hlth",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 236192.0,
+        "period": 200204,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Smoke",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 462695.0,
+        "period": 200205,
+        "selected": [
+          "Food",
+          "Rubbr",
+          "Mines",
+          "Meals"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 1059380.0,
+        "period": 200206,
+        "selected": [
+          "Guns",
+          "Oil",
+          "PerSv",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 4466130.0,
+        "period": 200207,
+        "selected": [
+          "Agric",
+          "Hshld",
+          "Trans",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 1324321.0,
+        "period": 200208,
+        "selected": [
+          "Food",
+          "Soda",
+          "Hshld",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 2044668.0,
+        "period": 200209,
+        "selected": [
+          "Agric",
+          "Hlth",
+          "Guns",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 1737482.0,
+        "period": 200210,
+        "selected": [
+          "Agric",
+          "Food",
+          "MedEq",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 386250.0,
+        "period": 200211,
+        "selected": [
+          "Agric",
+          "Food",
+          "MedEq",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 465974.0,
+        "period": 200212,
+        "selected": [
+          "Smoke",
+          "MedEq",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 878278.0,
+        "period": 200301,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Toys",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 628376.0,
+        "period": 200302,
+        "selected": [
+          "MedEq",
+          "BldMt",
+          "Oil",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 1022333.0,
+        "period": 200303,
+        "selected": [
+          "Agric",
+          "Oil",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 183863.0,
+        "period": 200304,
+        "selected": [
+          "Hshld",
+          "FabPr",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 151253.0,
+        "period": 200305,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Mines",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 447540.0,
+        "period": 200306,
+        "selected": [
+          "Food",
+          "Oil",
+          "Util",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 311371.0,
+        "period": 200307,
+        "selected": [
+          "Hshld",
+          "MedEq",
+          "Paper",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 272426.0,
+        "period": 200308,
+        "selected": [
+          "Soda",
+          "Hshld",
+          "Oil",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 279710.0,
+        "period": 200309,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 110983.0,
+        "period": 200310,
+        "selected": [
+          "Smoke",
+          "Books",
+          "Hshld",
+          "Paper"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 127715.0,
+        "period": 200311,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hlth",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 57870.0,
+        "period": 200312,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Oil",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 114516.0,
+        "period": 200401,
+        "selected": [
+          "Books",
+          "Util",
+          "Insur",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 51246.0,
+        "period": 200402,
+        "selected": [
+          "Food",
+          "BldMt",
+          "Meals",
+          "Insur"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 419281.0,
+        "period": 200403,
+        "selected": [
+          "Agric",
+          "Food",
+          "Guns",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 397203.0,
+        "period": 200404,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 367575.0,
+        "period": 200405,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Chips",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 164665.0,
+        "period": 200406,
+        "selected": [
+          "Smoke",
+          "Hshld",
+          "Aero",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 307092.0,
+        "period": 200407,
+        "selected": [
+          "Food",
+          "Aero",
+          "Oil",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 216422.0,
+        "period": 200408,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 188219.0,
+        "period": 200409,
+        "selected": [
+          "Fun",
+          "Oil",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 209270.0,
+        "period": 200410,
+        "selected": [
+          "Fun",
+          "Util",
+          "Meals",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 148467.0,
+        "period": 200411,
+        "selected": [
+          "Hlth",
+          "Chems",
+          "Telcm",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 110371.0,
+        "period": 200412,
+        "selected": [
+          "Fun",
+          "Telcm",
+          "Meals",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 381502.0,
+        "period": 200501,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Insur"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 253273.0,
+        "period": 200502,
+        "selected": [
+          "Beer",
+          "Hlth",
+          "Mines",
+          "Oil"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 252679.0,
+        "period": 200503,
+        "selected": [
+          "Hlth",
+          "Guns",
+          "BusSv",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 540821.0,
+        "period": 200504,
+        "selected": [
+          "Agric",
+          "Food",
+          "MedEq",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 162836.0,
+        "period": 200505,
+        "selected": [
+          "Food",
+          "Soda",
+          "Telcm",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 95638.0,
+        "period": 200506,
+        "selected": [
+          "Soda",
+          "Util",
+          "RlEst",
+          "Fin"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 118516.0,
+        "period": 200507,
+        "selected": [
+          "Hshld",
+          "Mach",
+          "Mines",
+          "Chips"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 253754.0,
+        "period": 200508,
+        "selected": [
+          "Beer",
+          "Hlth",
+          "MedEq",
+          "Guns"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 319484.0,
+        "period": 200509,
+        "selected": [
+          "Ships",
+          "Util",
+          "Trans",
+          "Fin"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 420948.0,
+        "period": 200510,
+        "selected": [
+          "Food",
+          "Beer",
+          "Banks",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 62530.0,
+        "period": 200511,
+        "selected": [
+          "Hlth",
+          "ElcEq",
+          "BusSv",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 205918.0,
+        "period": 200512,
+        "selected": [
+          "Agric",
+          "Beer",
+          "Drugs",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 223051.0,
+        "period": 200601,
+        "selected": [
+          "Agric",
+          "Food",
+          "Rubbr",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 181595.0,
+        "period": 200602,
+        "selected": [
+          "Food",
+          "Beer",
+          "Fun",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 67009.0,
+        "period": 200603,
+        "selected": [
+          "Agric",
+          "Fun",
+          "Clths",
+          "Other"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 18,
+        "objective": 149525.0,
+        "period": 200604,
+        "selected": [
+          "Beer",
+          "Fun",
+          "Paper",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 367461.0,
+        "period": 200605,
+        "selected": [
+          "Beer",
+          "Hlth",
+          "Txtls",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 19,
+        "objective": 547022.0,
+        "period": 200606,
+        "selected": [
+          "Beer",
+          "Books",
+          "Telcm",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 216332.0,
+        "period": 200607,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Guns",
+          "Util"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 85787.0,
+        "period": 200608,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Hlth",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 129989.0,
+        "period": 200609,
+        "selected": [
+          "Food",
+          "Clths",
+          "Banks",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 75009.0,
+        "period": 200610,
+        "selected": [
+          "Toys",
+          "Fun",
+          "Hshld",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 240683.0,
+        "period": 200611,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Rubbr",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 57911.0,
+        "period": 200612,
+        "selected": [
+          "Smoke",
+          "Hlth",
+          "Telcm",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 81625.0,
+        "period": 200701,
+        "selected": [
+          "Soda",
+          "MedEq",
+          "PerSv",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 983227.0,
+        "period": 200702,
+        "selected": [
+          "Books",
+          "Hlth",
+          "PerSv",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 575080.0,
+        "period": 200703,
+        "selected": [
+          "Soda",
+          "Beer",
+          "MedEq",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 63846.0,
+        "period": 200704,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Drugs",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 153470.0,
+        "period": 200705,
+        "selected": [
+          "Toys",
+          "Books",
+          "Aero",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 614751.0,
+        "period": 200706,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Hlth",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 1238203.0,
+        "period": 200707,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Hshld",
+          "MedEq"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 18,
+        "objective": 1241899.0,
+        "period": 200708,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Hlth",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 17,
+        "objective": 272628.0,
+        "period": 200709,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Hlth",
+          "MedEq"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 363002.0,
+        "period": 200710,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 18,
+        "objective": 1325429.0,
+        "period": 200711,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Hlth"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 930799.0,
+        "period": 200712,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 2097964.0,
+        "period": 200801,
+        "selected": [
+          "Smoke",
+          "MedEq",
+          "Guns",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 1237900.0,
+        "period": 200802,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "MedEq"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 874631.0,
+        "period": 200803,
+        "selected": [
+          "Food",
+          "Beer",
+          "Hshld",
+          "Guns"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 422899.0,
+        "period": 200804,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Ships",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 433029.0,
+        "period": 200805,
+        "selected": [
+          "Beer",
+          "Hlth",
+          "Guns",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 1416454.0,
+        "period": 200806,
+        "selected": [
+          "Beer",
+          "MedEq",
+          "Gold",
+          "Util"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 434206.0,
+        "period": 200807,
+        "selected": [
+          "Food",
+          "Beer",
+          "MedEq",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 977960.0,
+        "period": 200808,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "MedEq",
+          "Guns"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 4873481.0,
+        "period": 200809,
+        "selected": [
+          "Food",
+          "Beer",
+          "Hshld",
+          "Hlth"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 21,
+        "objective": 23115522.0,
+        "period": 200810,
+        "selected": [
+          "Food",
+          "Beer",
+          "Drugs",
+          "Other"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 16,
+        "objective": 11951496.0,
+        "period": 200811,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 20,
+        "objective": 6613309.0,
+        "period": 200812,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "MedEq"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 2639594.0,
+        "period": 200901,
+        "selected": [
+          "Smoke",
+          "MedEq",
+          "Drugs",
+          "Util"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 5080213.0,
+        "period": 200902,
+        "selected": [
+          "Smoke",
+          "MedEq",
+          "Gold",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 20,
+        "objective": 3614300.0,
+        "period": 200903,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Drugs",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 896121.0,
+        "period": 200904,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Hlth",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 684169.0,
+        "period": 200905,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 1304040.0,
+        "period": 200906,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Softw"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 696238.0,
+        "period": 200907,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Hshld"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 456586.0,
+        "period": 200908,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "MedEq"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 298702.0,
+        "period": 200909,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Util"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 1159777.0,
+        "period": 200910,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Softw"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 17,
+        "objective": 340814.0,
+        "period": 200911,
+        "selected": [
+          "Food",
+          "Beer",
+          "Drugs",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 325667.0,
+        "period": 200912,
+        "selected": [
+          "Soda",
+          "Autos",
+          "Telcm",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 16,
+        "objective": 408094.0,
+        "period": 201001,
+        "selected": [
+          "Food",
+          "Soda",
+          "Hshld",
+          "Other"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 16,
+        "objective": 828505.0,
+        "period": 201002,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Guns",
+          "Meals"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 64063.0,
+        "period": 201003,
+        "selected": [
+          "Telcm",
+          "Meals",
+          "Banks",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 504235.0,
+        "period": 201004,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Gold",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 3310774.0,
+        "period": 201005,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Hshld"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 19,
+        "objective": 1836020.0,
+        "period": 201006,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Hshld",
+          "Gold"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 18,
+        "objective": 394982.0,
+        "period": 201007,
+        "selected": [
+          "Agric",
+          "Beer",
+          "Smoke",
+          "Fin"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 1010378.0,
+        "period": 201008,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Smoke"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 169743.0,
+        "period": 201009,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Softw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 221572.0,
+        "period": 201010,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Util",
+          "Fin"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 380924.0,
+        "period": 201011,
+        "selected": [
+          "Food",
+          "Beer",
+          "Toys",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 30492.0,
+        "period": 201012,
+        "selected": [
+          "Drugs",
+          "Chems",
+          "Telcm",
+          "PerSv"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 288838.0,
+        "period": 201101,
+        "selected": [
+          "Hshld",
+          "Guns",
+          "Oil",
+          "Util"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 18,
+        "objective": 70864.0,
+        "period": 201102,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Drugs",
+          "Util"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 763672.0,
+        "period": 201103,
+        "selected": [
+          "Food",
+          "Soda",
+          "Smoke",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 121260.0,
+        "period": 201104,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Drugs",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 231928.0,
+        "period": 201105,
+        "selected": [
+          "Smoke",
+          "Hshld",
+          "Drugs",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 20,
+        "objective": 779512.0,
+        "period": 201106,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Guns",
+          "Meals"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 578662.0,
+        "period": 201107,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Util"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 19,
+        "objective": 6263350.0,
+        "period": 201108,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Gold"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 2897397.0,
+        "period": 201109,
+        "selected": [
+          "Food",
+          "Beer",
+          "Guns",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 17,
+        "objective": 1174516.0,
+        "period": 201110,
+        "selected": [
+          "Smoke",
+          "Hshld",
+          "Guns",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 17,
+        "objective": 2248499.0,
+        "period": 201111,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 477912.0,
+        "period": 201112,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Drugs",
+          "Meals"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 62156.0,
+        "period": 201201,
+        "selected": [
+          "Drugs",
+          "Chems",
+          "Softw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 38988.0,
+        "period": 201202,
+        "selected": [
+          "Smoke",
+          "Hshld",
+          "Util",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 166366.0,
+        "period": 201203,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Rtail",
+          "Meals"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 552854.0,
+        "period": 201204,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Drugs",
+          "Util"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 625013.0,
+        "period": 201205,
+        "selected": [
+          "Beer",
+          "Drugs",
+          "Util",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 717755.0,
+        "period": 201206,
+        "selected": [
+          "Food",
+          "Beer",
+          "Drugs",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 293231.0,
+        "period": 201207,
+        "selected": [
+          "Smoke",
+          "Util",
+          "Rtail",
+          "Other"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 123491.0,
+        "period": 201208,
+        "selected": [
+          "Books",
+          "Drugs",
+          "Telcm",
+          "Insur"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 17,
+        "objective": 90254.0,
+        "period": 201209,
+        "selected": [
+          "Hshld",
+          "Hlth",
+          "Drugs",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 499051.0,
+        "period": 201210,
+        "selected": [
+          "Hshld",
+          "Ships",
+          "Util",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 627941.0,
+        "period": 201211,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Hshld"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 309317.0,
+        "period": 201212,
+        "selected": [
+          "Autos",
+          "BusSv",
+          "Paper",
+          "Fin"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 34234.0,
+        "period": 201301,
+        "selected": [
+          "MedEq",
+          "Rubbr",
+          "BusSv",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 323659.0,
+        "period": 201302,
+        "selected": [
+          "Food",
+          "Beer",
+          "Guns",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 63170.0,
+        "period": 201303,
+        "selected": [
+          "Food",
+          "Toys",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 886040.0,
+        "period": 201304,
+        "selected": [
+          "Guns",
+          "Util",
+          "Telcm",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 349196.0,
+        "period": 201305,
+        "selected": [
+          "Hlth",
+          "Guns",
+          "Chips",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 1477116.0,
+        "period": 201306,
+        "selected": [
+          "Beer",
+          "Guns",
+          "Whlsl",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 57916.0,
+        "period": 201307,
+        "selected": [
+          "BusSv",
+          "Chips",
+          "Paper",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 664227.0,
+        "period": 201308,
+        "selected": [
+          "Soda",
+          "Hshld",
+          "Oil",
+          "Meals"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 76754.0,
+        "period": 201309,
+        "selected": [
+          "Books",
+          "BusSv",
+          "Softw",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 321394.0,
+        "period": 201310,
+        "selected": [
+          "Food",
+          "Soda",
+          "Hlth",
+          "Chips"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 167779.0,
+        "period": 201311,
+        "selected": [
+          "Soda",
+          "Hshld",
+          "MedEq",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 166926.0,
+        "period": 201312,
+        "selected": [
+          "Smoke",
+          "Fun",
+          "Mach",
+          "BusSv"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 834378.0,
+        "period": 201401,
+        "selected": [
+          "Hshld",
+          "Hlth",
+          "Util",
+          "Hardw"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 18,
+        "objective": 498869.0,
+        "period": 201402,
+        "selected": [
+          "Hshld",
+          "Oil",
+          "Util",
+          "Chips"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 275103.0,
+        "period": 201403,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Toys",
+          "Chips"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 189184.0,
+        "period": 201404,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 178866.0,
+        "period": 201405,
+        "selected": [
+          "Agric",
+          "Smoke",
+          "Hlth",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 75747.0,
+        "period": 201406,
+        "selected": [
+          "Soda",
+          "MedEq",
+          "Drugs",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 706866.0,
+        "period": 201407,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Guns",
+          "Mines"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 59293.0,
+        "period": 201408,
+        "selected": [
+          "Food",
+          "Hlth",
+          "Chips",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 441087.0,
+        "period": 201409,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Guns"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 737460.0,
+        "period": 201410,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Hshld",
+          "Util"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 12250.0,
+        "period": 201411,
+        "selected": [
+          "Soda",
+          "Clths",
+          "Aero",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 780100.0,
+        "period": 201412,
+        "selected": [
+          "Hshld",
+          "Rubbr",
+          "Boxes",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 951974.0,
+        "period": 201501,
+        "selected": [
+          "Smoke",
+          "Drugs",
+          "Aero",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 48688.0,
+        "period": 201502,
+        "selected": [
+          "Telcm",
+          "BusSv",
+          "Insur",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 903851.0,
+        "period": 201503,
+        "selected": [
+          "Hlth",
+          "Txtls",
+          "Whlsl",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 284922.0,
+        "period": 201504,
+        "selected": [
+          "Food",
+          "Soda",
+          "Chems",
+          "Hardw"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 235427.0,
+        "period": 201505,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 770346.0,
+        "period": 201506,
+        "selected": [
+          "Food",
+          "Beer",
+          "Hlth",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 288372.0,
+        "period": 201507,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Guns",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 2934180.0,
+        "period": 201508,
+        "selected": [
+          "Food",
+          "Soda",
+          "Smoke",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 1898683.0,
+        "period": 201509,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Smoke",
+          "Guns"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 107808.0,
+        "period": 201510,
+        "selected": [
+          "Agric",
+          "Beer",
+          "Chems",
+          "Paper"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 384295.0,
+        "period": 201511,
+        "selected": [
+          "Agric",
+          "Aero",
+          "Telcm",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 1233962.0,
+        "period": 201512,
+        "selected": [
+          "Food",
+          "Rubbr",
+          "Guns",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 17,
+        "objective": 1565967.0,
+        "period": 201601,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Hshld",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 709744.0,
+        "period": 201602,
+        "selected": [
+          "Smoke",
+          "Guns",
+          "Util",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 57071.0,
+        "period": 201603,
+        "selected": [
+          "Soda",
+          "Util",
+          "Rtail",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 229150.0,
+        "period": 201604,
+        "selected": [
+          "Agric",
+          "FabPr",
+          "Aero",
+          "Guns"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 406777.0,
+        "period": 201605,
+        "selected": [
+          "Guns",
+          "Util",
+          "Chips",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 20,
+        "objective": 291320.0,
+        "period": 201606,
+        "selected": [
+          "Smoke",
+          "Guns",
+          "Gold",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 70504.0,
+        "period": 201607,
+        "selected": [
+          "Hshld",
+          "Drugs",
+          "LabEq",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 116539.0,
+        "period": 201608,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Banks",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 962739.0,
+        "period": 201609,
+        "selected": [
+          "Fun",
+          "Guns",
+          "Meals",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 255995.0,
+        "period": 201610,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Banks",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 138046.0,
+        "period": 201611,
+        "selected": [
+          "Chems",
+          "Aero",
+          "Paper",
+          "Meals"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 164957.0,
+        "period": 201612,
+        "selected": [
+          "Agric",
+          "Smoke",
+          "Telcm",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 67955.0,
+        "period": 201701,
+        "selected": [
+          "Smoke",
+          "Telcm",
+          "Softw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 22669.0,
+        "period": 201702,
+        "selected": [
+          "Smoke",
+          "Drugs",
+          "Softw",
+          "Other"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 125902.0,
+        "period": 201703,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Telcm",
+          "Meals"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 61052.0,
+        "period": 201704,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Softw",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 66225.0,
+        "period": 201705,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Smoke",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 152983.0,
+        "period": 201706,
+        "selected": [
+          "Agric",
+          "MedEq",
+          "Banks",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 88832.0,
+        "period": 201707,
+        "selected": [
+          "Soda",
+          "Guns",
+          "Util",
+          "Insur"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 130893.0,
+        "period": 201708,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Beer",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 45851.0,
+        "period": 201709,
+        "selected": [
+          "Agric",
+          "BldMt",
+          "ElcEq",
+          "Oil"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 57871.0,
+        "period": 201710,
+        "selected": [
+          "Agric",
+          "Cnstr",
+          "Softw",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 60478.0,
+        "period": 201711,
+        "selected": [
+          "Books",
+          "Drugs",
+          "Rtail",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 112701.0,
+        "period": 201712,
+        "selected": [
+          "Beer",
+          "Rtail",
+          "Meals",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 94503.0,
+        "period": 201801,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Rtail",
+          "Banks"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 2352761.0,
+        "period": 201802,
+        "selected": [
+          "Agric",
+          "Food",
+          "Hlth",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 605309.0,
+        "period": 201803,
+        "selected": [
+          "Soda",
+          "Hshld",
+          "Clths",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 428542.0,
+        "period": 201804,
+        "selected": [
+          "Agric",
+          "Util",
+          "Meals",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 140186.0,
+        "period": 201805,
+        "selected": [
+          "Agric",
+          "Fun",
+          "FabPr",
+          "Softw"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 241932.0,
+        "period": 201806,
+        "selected": [
+          "Beer",
+          "Util",
+          "Rtail",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 88173.0,
+        "period": 201807,
+        "selected": [
+          "Soda",
+          "Ships",
+          "Boxes",
+          "Insur"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 82972.0,
+        "period": 201808,
+        "selected": [
+          "MedEq",
+          "Drugs",
+          "BusSv",
+          "Meals"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 159194.0,
+        "period": 201809,
+        "selected": [
+          "Toys",
+          "Drugs",
+          "Aero",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 1696776.0,
+        "period": 201810,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Util",
+          "PerSv"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 359907.0,
+        "period": 201811,
+        "selected": [
+          "Hshld",
+          "Util",
+          "Boxes",
+          "Meals"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 18,
+        "objective": 2893456.0,
+        "period": 201812,
+        "selected": [
+          "Soda",
+          "Gold",
+          "Util",
+          "Meals"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 264344.0,
+        "period": 201901,
+        "selected": [
+          "Agric",
+          "Food",
+          "Books",
+          "Boxes"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 46434.0,
+        "period": 201902,
+        "selected": [
+          "Smoke",
+          "Util",
+          "BusSv",
+          "Trans"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 102447.0,
+        "period": 201903,
+        "selected": [
+          "Food",
+          "Beer",
+          "Hshld",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 65989.0,
+        "period": 201904,
+        "selected": [
+          "Soda",
+          "Beer",
+          "BusSv",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 702824.0,
+        "period": 201905,
+        "selected": [
+          "Soda",
+          "Guns",
+          "Util",
+          "Meals"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 99647.0,
+        "period": 201906,
+        "selected": [
+          "Chems",
+          "Autos",
+          "LabEq",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 257261.0,
+        "period": 201907,
+        "selected": [
+          "Food",
+          "Books",
+          "Util",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 1038753.0,
+        "period": 201908,
+        "selected": [
+          "Soda",
+          "Guns",
+          "Gold",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 119435.0,
+        "period": 201909,
+        "selected": [
+          "Food",
+          "Cnstr",
+          "Util",
+          "Other"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 621227.0,
+        "period": 201910,
+        "selected": [
+          "Smoke",
+          "Drugs",
+          "Gold",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 38216.0,
+        "period": 201911,
+        "selected": [
+          "Drugs",
+          "Softw",
+          "Insur",
+          "Fin"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 81963.0,
+        "period": 201912,
+        "selected": [
+          "Food",
+          "Soda",
+          "Rubbr",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 267453.0,
+        "period": 202001,
+        "selected": [
+          "Soda",
+          "Guns",
+          "Util",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 3480147.0,
+        "period": 202002,
+        "selected": [
+          "Food",
+          "Drugs",
+          "Telcm",
+          "Paper"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 19,
+        "objective": 32798201.0,
+        "period": 202003,
+        "selected": [
+          "Food",
+          "Drugs",
+          "Gold",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 1935947.0,
+        "period": 202004,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Gold",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 1471797.0,
+        "period": 202005,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 21,
+        "objective": 3973790.0,
+        "period": 202006,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Drugs",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 273019.0,
+        "period": 202007,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Drugs",
+          "Rubbr"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 109992.0,
+        "period": 202008,
+        "selected": [
+          "Food",
+          "Hshld",
+          "Telcm",
+          "Trans"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 1833371.0,
+        "period": 202009,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Util",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 1383420.0,
+        "period": 202010,
+        "selected": [
+          "Agric",
+          "Rubbr",
+          "ElcEq",
+          "Util"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 270882.0,
+        "period": 202011,
+        "selected": [
+          "Food",
+          "Beer",
+          "Clths",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 172303.0,
+        "period": 202012,
+        "selected": [
+          "Drugs",
+          "Hardw",
+          "Rtail",
+          "Fin"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 919786.0,
+        "period": 202101,
+        "selected": [
+          "Food",
+          "Hlth",
+          "Hardw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 445238.0,
+        "period": 202102,
+        "selected": [
+          "Clths",
+          "Paper",
+          "Meals",
+          "Insur"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 284646.0,
+        "period": 202103,
+        "selected": [
+          "Food",
+          "Guns",
+          "Util",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 167525.0,
+        "period": 202104,
+        "selected": [
+          "Rubbr",
+          "Util",
+          "Meals",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 379322.0,
+        "period": 202105,
+        "selected": [
+          "Food",
+          "Soda",
+          "Hshld",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 254022.0,
+        "period": 202106,
+        "selected": [
+          "ElcEq",
+          "Telcm",
+          "Softw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 157626.0,
+        "period": 202107,
+        "selected": [
+          "Beer",
+          "Hshld",
+          "Drugs",
+          "LabEq"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 175064.0,
+        "period": 202108,
+        "selected": [
+          "Smoke",
+          "Fun",
+          "Rubbr",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 1056245.0,
+        "period": 202109,
+        "selected": [
+          "Beer",
+          "Guns",
+          "Trans",
+          "Meals"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 133440.0,
+        "period": 202110,
+        "selected": [
+          "Food",
+          "Soda",
+          "Autos",
+          "Hardw"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 618125.0,
+        "period": 202111,
+        "selected": [
+          "Drugs",
+          "Guns",
+          "Gold",
+          "Chips"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 161553.0,
+        "period": 202112,
+        "selected": [
+          "Food",
+          "Beer",
+          "Smoke",
+          "Drugs"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 377522.0,
+        "period": 202201,
+        "selected": [
+          "Food",
+          "Soda",
+          "Smoke",
+          "Guns"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 18,
+        "objective": 631962.0,
+        "period": 202202,
+        "selected": [
+          "Agric",
+          "Soda",
+          "Steel",
+          "Guns"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 697560.0,
+        "period": 202203,
+        "selected": [
+          "Drugs",
+          "Gold",
+          "Util",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 1155378.0,
+        "period": 202204,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Guns",
+          "Paper"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 19,
+        "objective": 1717034.0,
+        "period": 202205,
+        "selected": [
+          "Smoke",
+          "Drugs",
+          "Util",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 2247040.0,
+        "period": 202206,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "Guns"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 226281.0,
+        "period": 202207,
+        "selected": [
+          "Beer",
+          "BldMt",
+          "Whlsl",
+          "Meals"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 21,
+        "objective": 1074258.0,
+        "period": 202208,
+        "selected": [
+          "Agric",
+          "Food",
+          "Smoke",
+          "Util"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 2737875.0,
+        "period": 202209,
+        "selected": [
+          "Agric",
+          "Food",
+          "Drugs",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 1112953.0,
+        "period": 202210,
+        "selected": [
+          "Smoke",
+          "Drugs",
+          "Aero",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 784055.0,
+        "period": 202211,
+        "selected": [
+          "Food",
+          "Soda",
+          "Drugs",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 1026565.0,
+        "period": 202212,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Hshld",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 470879.0,
+        "period": 202301,
+        "selected": [
+          "Hlth",
+          "Mines",
+          "Telcm",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 459361.0,
+        "period": 202302,
+        "selected": [
+          "Food",
+          "Beer",
+          "Guns",
+          "Other"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 22,
+        "objective": 648669.0,
+        "period": 202303,
+        "selected": [
+          "Soda",
+          "Beer",
+          "Hshld",
+          "Guns"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 18,
+        "objective": 93791.0,
+        "period": 202304,
+        "selected": [
+          "Food",
+          "Soda",
+          "Beer",
+          "MedEq"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 517149.0,
+        "period": 202305,
+        "selected": [
+          "Beer",
+          "Drugs",
+          "Softw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 114101.0,
+        "period": 202306,
+        "selected": [
+          "MedEq",
+          "Cnstr",
+          "Trans",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 160499.0,
+        "period": 202307,
+        "selected": [
+          "Food",
+          "Smoke",
+          "Ships",
+          "Other"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 360063.0,
+        "period": 202308,
+        "selected": [
+          "Drugs",
+          "Rubbr",
+          "Guns",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 411146.0,
+        "period": 202309,
+        "selected": [
+          "Agric",
+          "Food",
+          "Coal",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 772406.0,
+        "period": 202310,
+        "selected": [
+          "Hshld",
+          "Aero",
+          "Guns",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 63023.0,
+        "period": 202311,
+        "selected": [
+          "Aero",
+          "PerSv",
+          "Paper",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 18,
+        "objective": 286802.0,
+        "period": 202312,
+        "selected": [
+          "Books",
+          "Softw",
+          "Whlsl",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 220126.0,
+        "period": 202401,
+        "selected": [
+          "Drugs",
+          "Whlsl",
+          "Insur",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 138037.0,
+        "period": 202402,
+        "selected": [
+          "Hshld",
+          "Aero",
+          "Ships",
+          "Other"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 60198.0,
+        "period": 202403,
+        "selected": [
+          "Hlth",
+          "Guns",
+          "Util",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 610723.0,
+        "period": 202404,
+        "selected": [
+          "Aero",
+          "Guns",
+          "Util",
+          "Paper"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 225622.0,
+        "period": 202405,
+        "selected": [
+          "Books",
+          "Drugs",
+          "Chips",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 119657.0,
+        "period": 202406,
+        "selected": [
+          "Drugs",
+          "Guns",
+          "PerSv",
+          "Softw"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 197396.0,
+        "period": 202407,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Guns",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 482724.0,
+        "period": 202408,
+        "selected": [
+          "Food",
+          "Soda",
+          "Hshld",
+          "Guns"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 196981.0,
+        "period": 202409,
+        "selected": [
+          "Food",
+          "Util",
+          "Telcm",
+          "Meals"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 623357.0,
+        "period": 202410,
+        "selected": [
+          "Toys",
+          "Fun",
+          "PerSv",
+          "BusSv"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 19,
+        "objective": 139887.0,
+        "period": 202411,
+        "selected": [
+          "Fun",
+          "MedEq",
+          "Telcm",
+          "Paper"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 1162187.0,
+        "period": 202412,
+        "selected": [
+          "Soda",
+          "Hshld",
+          "Clths",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 284235.0,
+        "period": 202501,
+        "selected": [
+          "Hlth",
+          "MedEq",
+          "Gold",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 233456.0,
+        "period": 202502,
+        "selected": [
+          "Util",
+          "Telcm",
+          "Paper",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 747067.0,
+        "period": 202503,
+        "selected": [
+          "Hlth",
+          "Util",
+          "Whlsl",
+          "Insur"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 20,
+        "objective": 3594310.0,
+        "period": 202504,
+        "selected": [
+          "Food",
+          "Soda",
+          "Smoke",
+          "Cnstr"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 276995.0,
+        "period": 202505,
+        "selected": [
+          "Agric",
+          "Books",
+          "PerSv",
+          "Softw"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 224997.0,
+        "period": 202506,
+        "selected": [
+          "Agric",
+          "Books",
+          "Hlth",
+          "Softw"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 237820.0,
+        "period": 202507,
+        "selected": [
+          "Mach",
+          "Util",
+          "Softw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 214999.0,
+        "period": 202508,
+        "selected": [
+          "Hlth",
+          "Gold",
+          "Telcm",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 274108.0,
+        "period": 202509,
+        "selected": [
+          "Aero",
+          "Telcm",
+          "Softw",
+          "Trans"
+        ]
+      },
+      {
+        "days": 23,
+        "loss_rank": 23,
+        "objective": 551923.0,
+        "period": 202510,
+        "selected": [
+          "Soda",
+          "Hlth",
+          "Drugs",
+          "Util"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 153718.0,
+        "period": 202511,
+        "selected": [
+          "Soda",
+          "Drugs",
+          "Util",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 261588.0,
+        "period": 202512,
+        "selected": [
+          "Books",
+          "Telcm",
+          "Trans",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 282146.0,
+        "period": 202601,
+        "selected": [
+          "Soda",
+          "Books",
+          "Hshld",
+          "FabPr"
+        ]
+      },
+      {
+        "days": 19,
+        "loss_rank": 19,
+        "objective": 215937.0,
+        "period": 202602,
+        "selected": [
+          "Hshld",
+          "Rubbr",
+          "Util",
+          "Meals"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 669895.0,
+        "period": 202603,
+        "selected": [
+          "Fun",
+          "Books",
+          "Oil",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 196900.0,
+        "period": 202604,
+        "selected": [
+          "Chips",
+          "Whlsl",
+          "Rtail",
+          "Insur"
+        ]
+      },
+      {
+        "days": 20,
+        "loss_rank": 20,
+        "objective": 375533.0,
+        "period": 202605,
+        "selected": [
+          "Drugs",
+          "Softw",
+          "Insur",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 316851.0,
+        "period": 202606,
+        "selected": [
+          "Agric",
+          "Whlsl",
+          "Banks",
+          "Insur"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 543131.0,
+        "period": 202607,
+        "selected": [
+          "Oil",
+          "Trans",
+          "Rtail",
+          "Other"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 442832.0,
+        "period": 202608,
+        "selected": [
+          "Oil",
+          "Whlsl",
+          "Insur",
+          "Fin"
+        ]
+      },
+      {
+        "days": 21,
+        "loss_rank": 21,
+        "objective": 553241.0,
+        "period": 202609,
+        "selected": [
+          "Hlth",
+          "Rubbr",
+          "Chips",
+          "Other"
+        ]
+      },
+      {
+        "days": 22,
+        "loss_rank": 22,
+        "objective": 230443.0,
+        "period": 202610,
+        "selected": [
+          "Chems",
+          "Util",
+          "Rtail",
+          "Other"
+        ]
+      }
+    ],
+    "annual": [
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -31086.0,
+        "period": 2000,
+        "selected": [
+          "Smoke",
+          "Hlth",
+          "Ships",
+          "Guns",
+          "Util",
+          "Insur"
+        ]
+      },
+      {
+        "days": 248,
+        "loss_rank": null,
+        "objective": -19407.0,
+        "period": 2001,
+        "selected": [
+          "Agric",
+          "Rubbr",
+          "Cnstr",
+          "Guns",
+          "Gold",
+          "PerSv",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -10552.0,
+        "period": 2002,
+        "selected": [
+          "Clths",
+          "Guns",
+          "Gold",
+          "Boxes"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -31543.0,
+        "period": 2003,
+        "selected": [
+          "Cnstr",
+          "Mach",
+          "Mines",
+          "Chips",
+          "RlEst",
+          "Fin"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -19588.0,
+        "period": 2004,
+        "selected": [
+          "Food",
+          "Txtls",
+          "BldMt",
+          "Oil",
+          "Boxes",
+          "Meals",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -12616.0,
+        "period": 2005,
+        "selected": [
+          "Mines",
+          "Coal",
+          "BusSv",
+          "Insur"
+        ]
+      },
+      {
+        "days": 251,
+        "loss_rank": null,
+        "objective": -19222.0,
+        "period": 2006,
+        "selected": [
+          "Food",
+          "Fun",
+          "Clths",
+          "Rubbr",
+          "Guns",
+          "Telcm",
+          "Meals"
+        ]
+      },
+      {
+        "days": 251,
+        "loss_rank": null,
+        "objective": -18562.0,
+        "period": 2007,
+        "selected": [
+          "Agric",
+          "Beer",
+          "Mines",
+          "Oil"
+        ]
+      },
+      {
+        "days": 253,
+        "loss_rank": null,
+        "objective": -0.0,
+        "period": 2008,
+        "selected": []
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -32732.0,
+        "period": 2009,
+        "selected": [
+          "Soda",
+          "Mines",
+          "Hardw",
+          "Softw",
+          "Paper",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -21562.0,
+        "period": 2010,
+        "selected": [
+          "Soda",
+          "Fun",
+          "Mach",
+          "Gold",
+          "Meals"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -13722.0,
+        "period": 2011,
+        "selected": [
+          "Soda",
+          "Smoke",
+          "Drugs",
+          "Ships",
+          "Util",
+          "Meals"
+        ]
+      },
+      {
+        "days": 250,
+        "loss_rank": null,
+        "objective": -17816.0,
+        "period": 2012,
+        "selected": [
+          "Agric",
+          "Drugs",
+          "Txtls",
+          "Telcm",
+          "Rtail",
+          "RlEst"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -29323.0,
+        "period": 2013,
+        "selected": [
+          "Fun",
+          "Aero",
+          "Ships",
+          "Guns",
+          "BusSv",
+          "Paper"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -15014.0,
+        "period": 2014,
+        "selected": [
+          "Beer",
+          "Hlth",
+          "Guns",
+          "Util",
+          "Chips",
+          "Trans"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -9624.0,
+        "period": 2015,
+        "selected": [
+          "Beer",
+          "Smoke",
+          "Txtls",
+          "Guns",
+          "Softw",
+          "Meals"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -19240.0,
+        "period": 2016,
+        "selected": [
+          "Mines",
+          "Coal",
+          "Oil",
+          "Telcm"
+        ]
+      },
+      {
+        "days": 251,
+        "loss_rank": null,
+        "objective": -21326.0,
+        "period": 2017,
+        "selected": [
+          "Beer",
+          "Cnstr",
+          "Mach",
+          "Aero",
+          "Guns",
+          "BusSv",
+          "Insur"
+        ]
+      },
+      {
+        "days": 251,
+        "loss_rank": null,
+        "objective": -4750.0,
+        "period": 2018,
+        "selected": [
+          "Clths",
+          "Hlth",
+          "MedEq",
+          "Hardw",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -26403.0,
+        "period": 2019,
+        "selected": [
+          "Hshld",
+          "BldMt",
+          "Cnstr",
+          "Guns",
+          "Util",
+          "Telcm",
+          "LabEq",
+          "Whlsl"
+        ]
+      },
+      {
+        "days": 253,
+        "loss_rank": null,
+        "objective": -34038.0,
+        "period": 2020,
+        "selected": [
+          "Toys",
+          "Autos",
+          "Gold",
+          "Chips",
+          "Rtail"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -24998.0,
+        "period": 2021,
+        "selected": [
+          "Rubbr",
+          "Steel",
+          "Oil",
+          "Hardw",
+          "Fin",
+          "Other"
+        ]
+      },
+      {
+        "days": 251,
+        "loss_rank": null,
+        "objective": -19867.0,
+        "period": 2022,
+        "selected": [
+          "Agric",
+          "Guns",
+          "Coal",
+          "Oil"
+        ]
+      },
+      {
+        "days": 250,
+        "loss_rank": null,
+        "objective": -27088.0,
+        "period": 2023,
+        "selected": [
+          "BldMt",
+          "Cnstr",
+          "PerSv",
+          "Softw",
+          "Chips",
+          "Whlsl",
+          "Meals"
+        ]
+      },
+      {
+        "days": 252,
+        "loss_rank": null,
+        "objective": -19644.0,
+        "period": 2024,
+        "selected": [
+          "Smoke",
+          "Util",
+          "Chips",
+          "Rtail",
+          "Fin",
+          "Other"
+        ]
+      },
+      {
+        "days": 250,
+        "loss_rank": null,
+        "objective": -25873.0,
+        "period": 2025,
+        "selected": [
+          "Smoke",
+          "Hlth",
+          "Drugs",
+          "Steel",
+          "Gold"
+        ]
+      },
+      {
+        "days": 209,
+        "loss_rank": null,
+        "objective": -22271.0,
+        "period": 2026,
+        "selected": [
+          "Soda",
+          "Hlth",
+          "Drugs",
+          "Rubbr",
+          "Oil",
+          "Hardw"
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,9 @@
-"""Independent optimization oracles and same-process pivot timings."""
+"""Independent numerical oracles for the general solver."""
 import itertools
-import json
-import platform
-import statistics
 import subprocess
-import sys
-import time
-from pathlib import Path
 
 import numpy as np
-import scipy
-from scipy.linalg.blas import dger
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
-
-
-def output(*args):
-    return subprocess.check_output(args, text=True).strip()
 
 
 def solve(c, upper, integer, a, b, q=None, workers=2):
@@ -43,6 +31,10 @@ def solve(c, upper, integer, a, b, q=None, workers=2):
 
 
 def parity(count):
+    max_error = 0.0
+    infeasible = 0
+    fallbacks = 0
+    max_raw = 0.0
     rng = np.random.default_rng(721)
     grid = np.array(list(itertools.product(range(3), repeat=5)))
     for k in range(count):
@@ -66,7 +58,10 @@ def parity(count):
                        options={"mip_rel_gap": 0.0, "presolve": False})
             opt = ref.fun if ref.success else np.inf if ref.status == 2 else np.nan
         got = solve(c, upper, integer, a, b, q)
-        if n == 9 and not np.isclose(got, opt, atol=1e-6, rtol=0):
+        if np.isfinite(got) and np.isfinite(opt):
+            max_raw = max(max_raw, abs(got - float(opt)))
+        if n == 9 and not np.isclose(got, opt, atol=1e-10, rtol=0):
+            fallbacks += 1
             # Resolve ambiguous HiGHS termination or feasibility tolerance by
             # enumerating binary assignments and optimizing each residual LP.
             split = sum(integer)
@@ -81,64 +76,15 @@ def parity(count):
                     assert lp.status in (0, 2)
                     if lp.success:
                         opt = min(opt, c[:split] @ bits + lp.fun)
-        assert np.isclose(got, opt, atol=1e-6, rtol=0), (k, got, opt, a, b, c, q)
+        if np.isfinite(opt):
+            max_error = max(max_error, abs(got - float(opt)))
+        else:
+            infeasible += 1
+        assert np.isclose(got, opt, atol=1e-10, rtol=0), (k, got, opt, a, b, c, q)
     print(f"Verified {count} optimization cases")
-
-
-def arrays(blas):
-    i, j = np.indices((1024, 512))
-    seed = ((31*i + 17*j + 13*i*j) % 101 - 50).astype(float)
-    seed[1:65, :64] = np.eye(64)
-    weights = np.arange(seed.size) % 997 + 1
-    work = np.empty_like(seed)
-    for _ in range(10):
-        a = seed.copy()
-        start = time.perf_counter_ns()
-        for j in range(64):
-            i = j + 1
-            f = a[:, j].copy()
-            f[i] = 0
-            inv = 1 / a[i, j]
-            a[i, j] = 1
-            a[i] *= inv
-            if blas:
-                a = dger(-1, a[i].copy(), f, a=a.T, overwrite_a=1).T
-            else:
-                np.multiply(f[:, None], a[i], out=work)
-                a -= work
-            a[:, j] = -f * inv
-            a[i, j] = inv
-        elapsed = time.perf_counter_ns() - start
-        assert np.array_equal(a, a.round())
-        yield elapsed, int(a.ravel() @ weights)
-
-
-def measure():
-    checksums = set()
-    timings = {}
-    for name, exe in [("rust", "target/release/pivot-bench"), ("clang", "target/reference"),
-                      ("numpy", None), ("scipy_blas", None)]:
-        runs = ([tuple(map(int, line.split())) for line in output(exe).splitlines()]
-                if exe else list(arrays(name == "scipy_blas")))
-        assert len(runs) == 10
-        checksums.update(s for _, s in runs)
-        samples = [t for t, _ in runs[1:]]
-        timings[name] = dict(samples_ns=samples, median_ns=statistics.median(samples),
-                             checksum=runs[-1][1])
-    assert len(checksums) == 1, checksums
-    for v in timings.values():
-        v["speedup_rust"] = v["median_ns"] / timings["rust"]["median_ns"]
-    data = dict(host=platform.platform(), cpu=output("sysctl", "-n", "machdep.cpu.brand_string")
-                if sys.platform == "darwin" else platform.processor() or platform.machine(),
-                rust=output("rustc", "--version"), clang=output("clang", "--version").splitlines()[0],
-                python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__,
-                kernel="64 pivots on a 1024 x 512 f64 dictionary", warmups=1, runs=9,
-                results=timings)
-    Path("benchmarks/results.json").write_text(json.dumps(data, indent=2) + "\n")
-    for name, v in timings.items():
-        print(name, v["median_ns"], v["speedup_rust"], v["checksum"])
+    return dict(cases=count, infeasible=infeasible, max_abs_error=max_error,
+                fallbacks=fallbacks, max_raw_finite_difference=max_raw)
 
 
 if __name__ == "__main__":
-    parity(1500)
-    measure()
+    print(parity(1500))

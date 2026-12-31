@@ -47,42 +47,85 @@ pub(super) fn run(
         }),
         Condvar::new(),
     );
-    std::thread::scope(|s| {
-        for id in 0..threads {
-            let pool = &pool;
-            s.spawn(move || loop {
-                let mut state = pool.0.lock().unwrap();
-                let task = loop {
-                    if state.error.is_some() {
-                        return;
-                    }
-                    if let Some(node) = state.queues[id]
-                        .pop_back()
-                        .or_else(|| state.queues.iter_mut().find_map(VecDeque::pop_front))
-                    {
-                        break node;
-                    }
-                    if state.active == 0 {
-                        return;
-                    }
-                    state = pool.1.wait(state).unwrap();
-                };
-                state.active += 1;
-                drop(state);
-                let result = process(p, original, pool, task);
-                let mut state = pool.0.lock().unwrap();
-                state.active -= 1;
-                match result {
-                    Ok(nodes) => state.queues[id].extend(nodes),
-                    Err(e) => state.error = Some(e),
+    let worker = |id: usize| {
+        let pool = &pool;
+        loop {
+            let mut state = pool.0.lock().unwrap();
+            let task = loop {
+                if state.error.is_some() {
+                    return;
                 }
-                pool.1.notify_all();
-            });
+                if let Some(node) = state.queues[id]
+                    .pop_back()
+                    .or_else(|| state.queues.iter_mut().find_map(VecDeque::pop_front))
+                {
+                    break node;
+                }
+                if state.active == 0 {
+                    return;
+                }
+                state = pool.1.wait(state).unwrap();
+            };
+            state.active += 1;
+            drop(state);
+            let result = process(p, original, pool, task);
+            let mut state = pool.0.lock().unwrap();
+            state.active -= 1;
+            match result {
+                Ok(nodes) => state.queues[id].extend(nodes),
+                Err(e) => state.error = Some(e),
+            }
+            pool.1.notify_all();
         }
-    });
+    };
+    if threads == 1 {
+        worker(0);
+    } else {
+        std::thread::scope(|s| {
+            for id in 1..threads {
+                s.spawn(move || worker(id));
+            }
+            worker(0);
+        });
+    }
     let result = pool.0.into_inner().unwrap();
     result.error.map_or(Ok(result.inc), Err)
 }
+// Rebuild the small continuous LP from original rows after rounding.
+// This removes drift from cuts and repeated basis exchanges.
+fn polish(m: &Model, x: &mut [f64]) -> bool {
+    let mut free = Vec::new();
+    let mut cost = Vec::new();
+    for (i, v) in m.variables.iter().enumerate() {
+        if v.integer {
+            continue;
+        }
+        let sign = if m.cost[i] < 0. { -1. } else { 1. };
+        x[i] = if sign < 0. { v.upper } else { v.lower };
+        free.push((i, sign));
+        cost.push(m.cost[i].abs());
+    }
+    let mut lp = Lp::new(&cost, 0.);
+    for (j, &(i, _)) in free.iter().enumerate() {
+        let v = &m.variables[i];
+        lp.add(unit(free.len(), j, 1., v.upper - v.lower));
+    }
+    for row in &m.rows {
+        let a = free.iter().map(|&(i, s)| s * row.a[i]).collect();
+        lp.add(Row {
+            a,
+            b: row.b - dot(&row.a, x),
+        });
+    }
+    let Ok(Some(y)) = lp.solve_with_tol(1e-12) else {
+        return false;
+    };
+    for ((i, s), v) in free.into_iter().zip(y) {
+        x[i] += s * v;
+    }
+    true
+}
+
 fn accept(p: &Problem, m: &Model, pool: &Pool, y: &[f64]) -> bool {
     let mut x = p.decode(y);
     for (a, v) in x.iter_mut().zip(&m.variables) {
@@ -93,7 +136,18 @@ fn accept(p: &Problem, m: &Model, pool: &Pool, y: &[f64]) -> bool {
             return false;
         }
     }
-    if m.rows.iter().any(|r| dot(&r.a, &x) > r.b + TOL) {
+    if m.quadratic.is_empty()
+        && m.variables.iter().any(|v| !v.integer)
+        && m.variables.iter().any(|v| v.integer)
+        && !polish(m, &mut x)
+    {
+        return false;
+    }
+    if x.iter()
+        .zip(&m.variables)
+        .any(|(&a, v)| a < v.lower - TOL || a > v.upper + TOL)
+        || m.rows.iter().any(|r| dot(&r.a, &x) > r.b + TOL)
+    {
         return false;
     }
     let objective = m.objective(&x);
@@ -128,6 +182,9 @@ fn candidates(p: &Problem, y: &[f64]) -> Vec<usize> {
     ids
 }
 fn choose(pool: &Pool, lp: &Lp, y: &[f64], ids: &[usize]) -> Result<usize, Error> {
+    if ids.len() == 1 {
+        return Ok(ids[0]);
+    }
     let mut chosen = ids[0];
     let mut score = -1.;
     for &i in ids.iter().take(6) {
@@ -218,7 +275,15 @@ fn process(p: &Problem, m: &Model, pool: &Pool, mut node: Node) -> Result<Vec<No
         {
             return Ok(vec![]);
         }
-        if round >= if node.depth == 0 { 4 } else { 1 } || !p.separate(lp, &y, node.depth == 0) {
+        if !p
+            .m
+            .variables
+            .iter()
+            .zip(&y)
+            .any(|(v, &a)| v.integer && fractional(a))
+            || round >= if node.depth == 0 { 4 } else { 1 }
+            || !p.separate(lp, &y, node.depth == 0)
+        {
             break y;
         }
         round += 1;
@@ -231,7 +296,17 @@ fn process(p: &Problem, m: &Model, pool: &Pool, mut node: Node) -> Result<Vec<No
         return Ok(vec![]);
     }
     if node.depth == 0 {
-        pump(p, m, pool, lp, &y);
+        let mut down = y.clone();
+        for &i in &ids {
+            down[i] = if p.sign[i] < 0. {
+                y[i].ceil()
+            } else {
+                y[i].floor()
+            };
+        }
+        if !accept(p, m, pool, &down) {
+            pump(p, m, pool, lp, &y);
+        }
     }
     if node.depth.is_multiple_of(8) {
         neighborhood(p, m, pool, lp, &y, node.depth);
@@ -247,10 +322,9 @@ fn process(p: &Problem, m: &Model, pool: &Pool, mut node: Node) -> Result<Vec<No
         return Ok(vec![]);
     }
     let i = choose(pool, lp, &y, &ids)?;
-    let mut children = Vec::new();
     let near = y[i].round() > y[i];
-    for up in [!near, near] {
-        let mut child = lp.clone();
+    let mut children = Vec::with_capacity(2);
+    for (up, mut child) in [(!near, node.lp.clone()), (near, node.lp)] {
         child.add(branch(y.len(), i, y[i], up));
         let mut path = node.path.clone();
         if m.variables[i].binary() {
@@ -272,7 +346,7 @@ fn process(p: &Problem, m: &Model, pool: &Pool, mut node: Node) -> Result<Vec<No
 // Alternate integer rounding and L1 projection. Perturb one target on a cycle.
 fn pump(p: &Problem, m: &Model, pool: &Pool, lp: &Lp, y: &[f64]) {
     let ids: Vec<_> = (0..m.variables.len())
-        .filter(|&i| m.variables[i].integer)
+        .filter(|&i| m.variables[i].integer && p.m.variables[i].lower < p.m.variables[i].upper)
         .collect();
     let n = y.len();
     let w = n + ids.len();
@@ -296,7 +370,7 @@ fn pump(p: &Problem, m: &Model, pool: &Pool, lp: &Lp, y: &[f64]) {
         cost[n..].fill(1.);
         let mut proj = Lp::new(&cost, 0.);
         for r in &lp.rows {
-            let mut r = r.clone();
+            let mut r = (**r).clone();
             r.a.resize(w, 0.);
             proj.add(r);
         }
@@ -321,6 +395,7 @@ fn neighborhood(p: &Problem, m: &Model, pool: &Pool, lp: &Lp, y: &[f64], depth: 
             for (i, v) in m.variables.iter().enumerate() {
                 let a = (s.x[i] - p.base[i]) * p.sign[i];
                 if v.integer
+                    && p.m.variables[i].lower < p.m.variables[i].upper
                     && if block {
                         !(i + depth / 8).is_multiple_of(3)
                     } else {
@@ -346,8 +421,7 @@ fn neighborhood(p: &Problem, m: &Model, pool: &Pool, lp: &Lp, y: &[f64], depth: 
                 break;
             };
             let near = x[i].round() > x[i];
-            for up in [!near, near] {
-                let mut next = dive.clone();
+            for (up, mut next) in [(!near, dive.clone()), (near, dive)] {
                 next.add(branch(y.len(), i, x[i], up));
                 stack.push(next);
             }

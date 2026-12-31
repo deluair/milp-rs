@@ -111,7 +111,11 @@ impl Problem<'_> {
         }
         let mut added = false;
         for r in cuts.into_iter().take(16) {
-            if violated(&r, y) {
+            if violated(&r, y)
+                && r.b.is_finite()
+                && r.a.iter().all(|v| v.is_finite())
+                && !lp.rows.iter().any(|s| s.b == r.b && s.a == r.a)
+            {
                 lp.add(r);
                 added = true;
             }
@@ -136,6 +140,9 @@ impl Problem<'_> {
             }
         }
         for r in &self.m.rows {
+            if cuts.len() >= 16 {
+                break;
+            }
             if r.b < 0.
                 || r.a
                     .iter()
@@ -155,6 +162,14 @@ impl Problem<'_> {
                     let mut a = vec![0.; n];
                     for &j in &ids[..=k] {
                         a[j] = 1.;
+                    }
+                    // Any replacement at least as heavy as the heaviest
+                    // cover member preserves the capacity violation.
+                    let largest = ids[..=k].iter().map(|&j| r.a[j]).fold(0., f64::max);
+                    for &j in &ids[k + 1..] {
+                        if r.a[j] >= largest {
+                            a[j] = 1.;
+                        }
                     }
                     let cut = Row { a, b: k as f64 };
                     if violated(&cut, x) {

@@ -1,4 +1,5 @@
 use super::*;
+use std::collections::HashMap;
 impl Variable {
     pub(super) fn binary(&self) -> bool {
         self.integer && self.lower == 0. && self.upper == 1.
@@ -8,19 +9,23 @@ pub(super) fn propagate(rows: &[Row], v: &mut [Variable]) -> bool {
     for _ in 0..32 {
         let mut changed = false;
         for r in rows {
-            let min: f64 =
-                r.a.iter()
-                    .zip(v.iter())
-                    .map(|(&a, x)| a * if a < 0. { x.upper } else { x.lower })
-                    .sum();
-            if min > r.b + EPS {
+            let mut magnitude = r.b.abs();
+            let min = compensated(r.a.iter().zip(v.iter()).map(|(&a, x)| {
+                let term = a * if a < 0. { x.upper } else { x.lower };
+                magnitude += term.abs();
+                term
+            }));
+            // Round slack outward before division, especially for a small
+            // coefficient next to a very large fixed contribution.
+            let slack = (r.b - min) + 8. * f64::EPSILON * magnitude;
+            if slack < -EPS {
                 return false;
             }
             for (&a, x) in r.a.iter().zip(v.iter_mut()) {
                 if a == 0. {
                     continue;
                 }
-                let mut b = (r.b - min) / a + if a > 0. { x.lower } else { x.upper };
+                let mut b = slack.max(0.) / a + if a > 0. { x.lower } else { x.upper };
                 if x.integer {
                     b = if a > 0. {
                         (b + EPS).floor()
@@ -48,40 +53,65 @@ pub(super) fn propagate(rows: &[Row], v: &mut [Variable]) -> bool {
     true
 }
 impl Model {
-    pub(super) fn reduce(&mut self) -> Option<Vec<Vec<bool>>> {
+    pub(super) fn reduce(&mut self) -> Result<Option<Vec<Vec<bool>>>, Error> {
         let n = self.cost.len();
         for x in &mut self.variables {
             if x.integer {
                 x.lower = x.lower.ceil();
                 x.upper = x.upper.floor();
                 if x.lower > x.upper {
-                    return None;
+                    return Ok(None);
+                }
+            }
+        }
+        // A monotone linear column can be placed at its preferred endpoint
+        // without worsening any inequality or the objective.
+        if self.quadratic.is_empty() {
+            for (i, v) in self.variables.iter_mut().enumerate() {
+                if self.cost[i] >= 0. && self.rows.iter().all(|r| r.a[i] >= 0.) {
+                    v.upper = v.lower;
+                } else if self.cost[i] <= 0. && self.rows.iter().all(|r| r.a[i] <= 0.) {
+                    v.lower = v.upper;
                 }
             }
         }
         // Eliminate equality pivots from other constraints without losing reconstruction.
+        let mut index: HashMap<u64, Vec<usize>> = HashMap::new();
+        let key = |v: f64| if v == 0. { 0 } else { v.to_bits() };
         for k in 0..self.rows.len() {
-            let eq = self.rows[k].clone();
-            if !self.rows[..k]
-                .iter()
-                .any(|r| r.b == -eq.b && r.a.iter().zip(&eq.a).all(|(a, b)| *a == -*b))
-            {
+            let (previous, later) = self.rows.split_at_mut(k + 1);
+            let eq = &previous[k];
+            let matched = index.get(&key(-eq.b)).is_some_and(|ids| {
+                ids.iter()
+                    .any(|&j| previous[j].a.iter().zip(&eq.a).all(|(a, b)| *a == -*b))
+            });
+            index.entry(key(eq.b)).or_default().push(k);
+            if !matched {
                 continue;
             }
             if let Some(i) = eq.a.iter().position(|a| a.abs() == 1.) {
-                for r in &mut self.rows[k + 1..] {
+                for r in later {
                     let f = r.a[i] / eq.a[i];
                     if f != 0. {
                         for (a, b) in r.a.iter_mut().zip(&eq.a) {
-                            *a -= f * b;
+                            *a = (-f).mul_add(*b, *a);
                         }
-                        r.b -= f * eq.b;
+                        r.b = (-f).mul_add(eq.b, r.b);
+                        let activity =
+                            r.a.iter()
+                                .zip(&self.variables)
+                                .fold(r.b.abs(), |sum, (a, v)| {
+                                    sum + a.abs() * v.lower.abs().max(v.upper.abs())
+                                });
+                        if !activity.is_finite() {
+                            return Err(Error::Numerical);
+                        }
                     }
                 }
             }
         }
         if !propagate(&self.rows, &mut self.variables) {
-            return None;
+            return Ok(None);
         }
         // Adjacent members of each interchangeable binary class form an ordering chain.
         let mut extra = vec![];
@@ -100,7 +130,7 @@ impl Model {
                 extra.push(r);
             }
         }
-        self.rows.extend(extra);
+        // Probe before ordering to avoid expanding the ordering chain transitively.
         let mut edges = vec![vec![false; n]; n];
         let mut implications = vec![];
         for i in 0..n {
@@ -129,7 +159,7 @@ impl Model {
                     if set && x.upper == 0. {
                         edges[i][j] = true;
                         edges[j][i] = true;
-                    } else {
+                    } else if implications.len() < 4 * n {
                         let mut r =
                             unit(n, i, if set { 1. } else { -1. }, f64::from(set) - x.lower);
                         r.a[j] = if x.lower == 1. { -1. } else { 1. };
@@ -138,7 +168,11 @@ impl Model {
                 }
             }
         }
+        let mut covered = vec![false; n];
         for i in 0..n {
+            if covered[i] {
+                continue;
+            }
             let mut clique = vec![i];
             for j in (i + 1..n).filter(|&j| edges[i][j]) {
                 if clique.iter().all(|&k| edges[k][j]) {
@@ -148,12 +182,14 @@ impl Model {
             if clique.len() > 1 {
                 let mut a = vec![0.; n];
                 for j in clique {
+                    covered[j] = true;
                     a[j] = 1.;
                 }
                 implications.push(Row { a, b: 1. });
             }
         }
+        self.rows.extend(extra);
         self.rows.extend(implications);
-        propagate(&self.rows, &mut self.variables).then_some(edges)
+        Ok(propagate(&self.rows, &mut self.variables).then_some(edges))
     }
 }
