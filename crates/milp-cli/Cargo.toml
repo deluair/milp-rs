@@ -1,0 +1,17 @@
+[package]
+name = "milp-cli"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/deluair/milp-rs"
+
+[dependencies]
+milp-core = { path = "../milp-core" }
+
+[[bin]]
+name = "milp"
+path = "src/main.rs"
+
+[[bin]]
+name = "pivot-bench"
+path = "../../benchmarks/pivot.rs"
